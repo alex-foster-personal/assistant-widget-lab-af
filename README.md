@@ -7,6 +7,8 @@ controls inside an assistant's reply: compiled MDX, validated JSON blocks, and
 HTML in a sandboxed iframe. It is for developers deciding how their own chat
 interface should render interactive replies.
 
+![Walkthrough of the demo page: picking a reply style, dragging a slider, editing the JSON behind a reply, and pressing a button inside a sandboxed HTML widget.](docs/demo.gif)
+
 No model is connected. There is no backend, persistence or telemetry, and all
 examples are made up.
 
