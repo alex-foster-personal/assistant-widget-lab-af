@@ -1,0 +1,27 @@
+name: ci
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+        with:
+          persist-credentials: false
+      - run: node --version
+      - run: npm ci
+      - run: npm test
+      - run: npm run build
+      # Do not assume the runner has Google Chrome: fetch the Chromium that matches
+      # the locked Playwright version, with its system libraries.
+      - run: npx playwright install --with-deps chromium
+      - run: npm run test:browser
+        env:
+          WIDGET_LAB_BROWSER: chromium
